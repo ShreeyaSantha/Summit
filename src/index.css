@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* One accent: alpenglow orange. Neutrals are Tailwind slate/stone. */
+  --color-accent-50: #fff7ed;
+  --color-accent-100: #ffedd5;
+  --color-accent-500: #f97316;
+  --color-accent-600: #ea580c;
+  --color-accent-700: #c2410c;
+  /* Fixed button colours: same in light and dark so white text keeps AA contrast. */
+  --color-brand: #c2410c;
+  --color-brand-hover: #9a3412;
+  --color-on-brand: #ffffff;
+}
+
+html,
+body {
+  background: var(--color-stone-200); /* visible around the centered column on desktop */
+  color: var(--color-slate-900);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent-600);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/*
+ * Dark mode: remap the neutral scale rather than sprinkling dark: variants on
+ * every element. Utilities read these variables, so existing classes
+ * (bg-white = card surface, text-slate-900 = primary text, ...) flip together.
+ */
+.dark {
+  color-scheme: dark;
+  --color-stone-200: #020617; /* area around the column */
+  --color-stone-50: #0f172a; /* page */
+  --color-stone-100: #334155;
+  --color-white: #1e293b; /* cards / nav */
+  --color-slate-50: #334155;
+  --color-slate-200: #334155; /* borders, bar track */
+  --color-slate-300: #475569;
+  --color-slate-600: #cbd5e1; /* secondary text */
+  --color-slate-700: #e2e8f0;
+  --color-slate-800: #e2e8f0;
+  --color-slate-900: #f8fafc; /* primary text */
+  --color-accent-50: #431407;
+  --color-accent-600: #fb923c; /* progress fill, focus ring */
+  --color-accent-700: #fdba74; /* accent text/links */
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+}
